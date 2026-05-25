@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Quetzalcoatlus Atlas: an evidence-led interactive guide to the giant pterosaur of Big Bend."
+    />
+    <title>Quetzalcoatlus Atlas | Giant Pterosaur of Big Bend</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./data/quetzalcoatlus-data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to atlas</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Quetzalcoatlus Atlas home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>QUETZALCOATLUS ATLAS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#scale">Scale</a>
+        <a href="#anatomy">Anatomy</a>
+        <a href="#flight">Flight</a>
+        <a href="#habitat">Habitat</a>
+        <a href="#fossils">Fossils</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <a class="header-action" href="#fossils">Evidence guide</a>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <h1>Quetzalcoatlus Atlas</h1>
+          <p class="hero-summary">
+            A giant pterosaur, reconstructed from fragments and tested by
+            evidence.
+          </p>
+          <p class="hero-body">
+            Meet the toothless, long-necked flyer from Cretaceous Texas - and
+            trace what its bones establish, what models suggest, and what
+            scientists still disagree about.
+          </p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#anatomy">Explore anatomy</a>
+            <a class="button-secondary" href="#fossils">See the fossils</a>
+          </div>
+          <div class="hero-facts" id="hero-facts"></div>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="./assets/hero-quetzalcoatlus.png"
+            alt="Life reconstruction of a standing Quetzalcoatlus on a storm-lit floodplain."
+          />
+          <figcaption>
+            Life reconstruction based on azhdarchid anatomy. Appearance,
+            posture, and setting are interpretive.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="atlas-section scale-section" id="scale">
+        <div class="section-heading">
+          <p class="section-number">01 / Scale</p>
+          <h2>How large was it?</h2>
+          <p>
+            The giant name-bearing specimen is impressive but incomplete.
+            Switch species to see why reconstructions lean so heavily on the
+            smaller form.
+          </p>
+        </div>
+        <div class="section-surface scale-surface">
+          <div class="choice-row" id="species-switch" aria-label="Choose species"></div>
+          <div class="scale-content">
+            <div class="scale-chart">
+              <svg
+                id="size-chart"
+                viewBox="0 0 760 420"
+                role="img"
+                aria-label="Size comparison diagram"
+              ></svg>
+              <p class="chart-note">
+                Span and standing reach are approximate; posture and missing
+                bones matter.
+              </p>
+            </div>
+            <article class="species-detail" id="species-detail"></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="atlas-section anatomy-section" id="anatomy">
+        <div class="section-heading">
+          <p class="section-number">02 / Anatomy</p>
+          <h2>Anatomy of a giant</h2>
+          <p>
+            Select a feature in this interpretive anatomical reconstruction to
+            separate preserved structure from restored soft tissue and motion.
+          </p>
+        </div>
+        <div class="anatomy-layout">
+          <figure class="anatomy-figure">
+            <img
+              src="./assets/anatomy-reconstruction.png"
+              alt="Interpretive skeletal-overlay reconstruction of a walking azhdarchid pterosaur."
+            />
+            <div id="hotspot-layer" class="hotspot-layer"></div>
+            <figcaption>
+              Illustration: the skeleton overlay is educational reconstruction,
+              not a single articulated fossil.
+            </figcaption>
+          </figure>
+          <article class="anatomy-detail" id="anatomy-detail"></article>
+        </div>
+      </section>
+
+      <section class="atlas-section flight-section" id="flight">
+        <div class="section-heading">
+          <p class="section-number">03 / Motion and diet</p>
+          <h2>Flight, launch, and feeding</h2>
+          <p>
+            Powered flight is the shared conclusion. The launch sequence and
+            the everyday search for food must be reconstructed from mechanics
+            and rocks.
+          </p>
+        </div>
+        <div class="motion-grid">
+          <article class="launch-card">
+            <div class="card-heading">
+              <h3>Flight and launch</h3>
+              <div class="choice-row compact" id="launch-model-switch"></div>
+            </div>
+            <div class="phase-row" id="phase-switch"></div>
+            <figure class="launch-image">
+              <img
+                src="./assets/launch-model.png"
+                alt="Illustrated quadrupedal-launch model shown in crouch, vault, and airborne phases."
+              />
+              <div class="phase-highlight" id="phase-highlight" aria-hidden="true"></div>
+            </figure>
+            <div class="motion-copy" id="launch-copy"></div>
+          </article>
+          <article class="feeding-card">
+            <h3>Feeding on the floodplain</h3>
+            <div class="feeding-switch" id="feeding-switch"></div>
+            <div id="feeding-copy" class="feeding-copy"></div>
+            <p class="feeding-footer">
+              No gut contents or observed behavior survives; these are tested
+              ecological readings of anatomy and setting.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="atlas-section habitat-section" id="habitat">
+        <div class="section-heading">
+          <p class="section-number">04 / Habitat</p>
+          <h2>A world in West Texas</h2>
+          <p>
+            The fossils came from the Javelina Formation of Big Bend, an inland
+            landscape of floodplain channels, ponds, and soils near the end of
+            the Cretaceous.
+          </p>
+        </div>
+        <div class="habitat-grid">
+          <div class="locality-panel">
+            <svg
+              class="texas-map"
+              viewBox="0 0 480 430"
+              role="img"
+              aria-label="Stylized Texas map locating Big Bend National Park"
+            >
+              <path
+                class="texas-outline"
+                d="M72 72 L207 72 L207 42 L260 42 L276 67 L332 67 L337 126 L380 155 L411 172 L400 208 L362 232 L347 277 L317 295 L300 340 L269 383 L238 363 L221 328 L179 305 L153 278 L111 276 L82 242 L49 224 L69 193 L65 153 Z"
+              />
+              <path class="river-mark" d="M102 274 C116 260,133 257,153 278 C174 299,195 306,221 328" />
+              <circle class="map-dot-ring" cx="119" cy="264" r="15" />
+              <circle class="map-dot" cx="119" cy="264" r="6" />
+              <path class="map-callout" d="M129 254 L177 219 L296 219" />
+              <text x="184" y="203">BIG BEND NATIONAL PARK</text>
+              <text class="map-minor" x="184" y="229">Javelina Formation fossil sites</text>
+              <text class="map-minor" x="52" y="320">Rio Grande</text>
+            </svg>
+            <div class="habitat-facts" id="habitat-facts"></div>
+          </div>
+          <figure class="habitat-media">
+            <img
+              src="./assets/habitat-reconstruction.png"
+              alt="Interpretive view of an azhdarchid walking on a broad Cretaceous floodplain."
+            />
+            <figcaption>
+              Landscape and animal reconstruction. The depositional setting is
+              evidence; the living scene is an interpretation.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="atlas-section fossil-section" id="fossils">
+        <div class="section-heading">
+          <p class="section-number">05 / Fossils</p>
+          <h2>What was actually found?</h2>
+          <p>
+            Filter the dossier by confidence. The most important lesson of the
+            giant pterosaur is not only its scale, but how much a fossil can and
+            cannot tell us.
+          </p>
+        </div>
+        <aside class="confidence-key" aria-label="Evidence key">
+          <p class="key-title">How to read this atlas</p>
+          <div id="confidence-key"></div>
+        </aside>
+        <div class="evidence-layout">
+          <div class="dossier-panel">
+            <div class="filter-row" id="evidence-filter" aria-label="Filter evidence"></div>
+            <div id="evidence-list" class="evidence-list"></div>
+          </div>
+          <aside class="timeline-panel">
+            <h3>Discovery and revision</h3>
+            <div class="timeline" id="timeline"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="atlas-section research-section" id="research">
+        <div class="section-heading">
+          <p class="section-number">06 / Research update</p>
+          <h2>The case is still open</h2>
+          <p>
+            Classification is a hypothesis that changes when more species and
+            characters enter an analysis.
+          </p>
+        </div>
+        <div class="research-grid">
+          <article class="tree-panel">
+            <div class="choice-row compact" id="tree-switch"></div>
+            <div id="tree-copy" class="tree-copy"></div>
+            <div id="tree-diagram" class="tree-diagram"></div>
+          </article>
+          <aside class="questions-panel">
+            <h3>Quick questions</h3>
+            <div class="questions" id="questions"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="atlas-section sources-section" id="sources">
+        <div class="section-heading">
+          <p class="section-number">07 / Sources</p>
+          <h2>Read the evidence</h2>
+          <p>
+            This atlas privileges peer-reviewed descriptions and functional
+            studies, with the National Park Service included for site context.
+            Updated <span id="updated-date"></span>.
+          </p>
+        </div>
+        <ol class="source-list" id="source-list"></ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>QUETZALCOATLUS ATLAS</p>
+      <p>
+        Reconstructions are illustrative. Taxonomy and biological behavior are
+        presented with their stated evidentiary limits.
+      </p>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>
